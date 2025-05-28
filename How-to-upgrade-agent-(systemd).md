@@ -32,7 +32,7 @@ Then select the _netbox-docker-agent_ container on this host :
 Click on the stop Button : 
 ![Screenshot from 2025-05-28 14-05-33](https://github.com/user-attachments/assets/a4609259-bc32-4756-82f0-486b9c0fec2a)
 
-By stopping the container _systemd_ will detect it and launch the pull / delete and create of the _netbox-docker-agent_ container.
+**By stopping the container _systemd_ will detect it and launch the pull / delete and create of the _netbox-docker-agent_ container.**
 
 Going back on the Host you will see a new _netbox-docker-agent_ container. Select it and check the status : 
 
