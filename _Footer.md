@@ -1,1 +1,1 @@
-![](https://saashup.com/img/logo_saashup.png)
+![https://saashup.com](https://saashup.com/img/logo_saashup.png)
