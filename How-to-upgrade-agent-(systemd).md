@@ -1,6 +1,6 @@
-It is possible to upgrade your agent from netbox with the following setup. 
+It is possible to **upgrade your agent from netbox** with the following setup. 
 
-Use Systemd with a similar configuration : 
+Use _systemd_ with a similar configuration : 
 
 ```
         [Unit]
@@ -19,18 +19,17 @@ Use Systemd with a similar configuration :
         WantedBy=multi-user.target
 ```
 
-If you run the netbox-docker-agent with this configuration you can then connect to your netbox to upgrade.
+If you run the _netbox-docker-agent_ with this configuration you can then connect to your _netbox_ to upgrade.
 
 Go on the host you want to upgrade and check version and status : 
 
 ![Screenshot from 2025-05-28 11-26-31](https://github.com/user-attachments/assets/a9b79585-c20f-4f2e-8f1c-29c3f94f2708)
 
-Then select the netbox-docker-agent container on this host : 
+Then select the _netbox-docker-agent_ container on this host : 
 
 ![Screenshot from 2025-05-28 11-27-03](https://github.com/user-attachments/assets/f3e4aa9e-21d6-43ba-a9ae-8b840bcc685f)
 
-Click on the stop Button : 
-
+Click on the stop Button : ![Screenshot from 2025-05-28 14-05-33](https://github.com/user-attachments/assets/a4609259-bc32-4756-82f0-486b9c0fec2a)
 
 By stopping the container systemd will detect it and launch the pull / delete and create of the netbox-docker-agent container.
 
