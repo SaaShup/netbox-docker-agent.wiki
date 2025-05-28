@@ -36,7 +36,7 @@ By stopping the container systemd will detect it and launch the pull / delete an
 
 Going back on the Host you will see a new netbox-docker-agent container. Select it and check the status : 
 
-![Screenshot from 2025-05-28 11-28-42](https://github.com/user-attachments/assets/af291ec8-bce4-493e-bf60-1eb708640186)
+![Screenshot from 2025-05-28 11-28-01](https://github.com/user-attachments/assets/b345006d-468f-4b97-a83f-6cb63b94464c)
 
 Going back on the host page you will see the new version of the host agent : 
 
