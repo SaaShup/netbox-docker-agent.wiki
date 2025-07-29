@@ -29,7 +29,26 @@ _quit(){
     exit "$retCode"
 }
  
-: "${DEBUG:-0}"
+: "${DEBUG:=0}"
+: "${API_USERNAME:=admin}"
+: "${API_PASSWORD=\$2a\$08\$s.NFdSn4Gm4d7gHErya//e6O8RO1/3f7TZ7zflXJ9jfFV0cI6jGwK}"
+: "${ADMIN_USER:=admin}"
+: "${ADMIN_PASSWORD=\$2a\$08\$s.NFdSn4Gm4d7gHErya//e6O8RO1/3f7TZ7zflXJ9jfFV0cI6jGwK}"
+: "${PORT:=1880}"
+: "${DOCKER_SOCKET:=/var/run/docker.sock}"
+ 
+extra_args=(
+    "-e API_USERNAME=${API_USERNAME}"
+    "-e API_PASSWORD=${API_PASSWORD}"
+    "-e ADMIN_USER=${ADMIN_USER}"
+    "-e ADMIN_PASSWORD=${ADMIN_PASSWORD}"
+)
+[[ -n "$ENABLE_EDITOR" ]] && extra_args+=("-e ENABLE_EDITOR=1")
+[[ -n "$DISABLE_EXEC" ]] && extra_args+=("-e DISABLE_EXEC=1")
+[[ -n "$DISABLE_SSL_CHECK" ]] && extra_args+=("-e DISABLE_SSL_CHECK=1")
+[[ -n "$NODE_EXTRA_CA_CERTS" ]] && extra_args+=("-e NODE_EXTRA_CA_CERTS=${NODE_EXTRA_CA_CERTS}")
+[[ -n "$NETBOX_URL" ]] && extra_args+=("-e NETBOX_URL=${NETBOX_URL}")
+ 
 if (( DEBUG > 0 )); then
     set -x
     _run="echo"
@@ -38,7 +57,7 @@ else
 fi
  
 docker_run() {
-    $_run docker run -d --name "$container_name" "${image_name}:${latest_release[0]}"
+    $_run docker run --name "$container_name" -v "${DOCKER_SOCKET}:/var/run/docker.sock:rw" -v netbox-docker-agent:/data "${extra_args[@]}" -p "${PORT}:1880" "${image_name}:${latest_release[0]}"
 }
  
 for bin in curl jq docker; do
@@ -58,11 +77,13 @@ image_sha="$(docker inspect --format='{{ index .Image }}' "$container_name")"
 image_version="$(docker image inspect --format='{{index .RepoTags 0 }}' "${image_sha/sha256:/}")"
  
 if [[ -z "$image_sha" ]]; then
-    docker_run && _quit 0 "Container '$container_name' started with the latest image version '${latest_release[0]}'."
+    docker_run
+    _quit 0 "Container '$container_name' started with the latest image version '${latest_release[0]}'."
 fi
  
 if [[ -z "$image_version" ]]; then
-    _quit 1 "Container '$container_name' is not running or does not exist."
+    docker_run 
+    _quit 0 "Container '$container_name' started with the latest image version '${latest_release[0]}'."
 fi
  
 if [[ "${image_version##*:}" != "${latest_release[0]}" ]]; then
