@@ -1,4 +1,4 @@
-$${\color{red}**Latest \space TAG \space is \space Not \space Recommended**}$$
+**$${\color{red}Latest \space TAG \space is \space Not \space Recommended}$$**
 
 It is possible to **upgrade your agent from netbox** with the following setup. 
 
