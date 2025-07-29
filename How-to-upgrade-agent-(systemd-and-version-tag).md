@@ -1,5 +1,3 @@
-**Latest TAG is Not Recommended**
-
 It is possible to **upgrade your agent from netbox** with the following setup. 
 
 Use _systemd_ with a similar configuration : 
