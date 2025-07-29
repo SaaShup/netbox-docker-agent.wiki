@@ -1,4 +1,4 @@
-**Latest TAG is Not Recommended**
+- **Latest TAG is Not Recommended**
 
 It is possible to **upgrade your agent from netbox** with the following setup. 
 
