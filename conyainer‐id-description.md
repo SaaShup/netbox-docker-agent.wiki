@@ -13,3 +13,4 @@ As you see, having a _"container-xxxxxxxxxxxx"_ means that the recreate operatio
 - wrong env values
 - many more...
 
+We recommend to properly manage the container recreation by checking after the operation that the new container is in a "running" state.
