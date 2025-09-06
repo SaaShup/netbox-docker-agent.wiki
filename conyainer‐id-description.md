@@ -7,6 +7,5 @@ Let's see how the recreate works. When you initiate a recreate we have the follo
 <img width="1021" height="297" alt="image" src="https://github.com/user-attachments/assets/c6ae356e-2838-41b1-8b0c-455f09c9d11c" />
 
 As you see, having a _"container-xxxxxxxxxxxx"_ means that the recreate operation has failed. There is multiple possible reasons for this to happen : 
-
 The image is not working, the port is already allocated when you the new container is being created, there is a volume missing, wrong env values...
 
