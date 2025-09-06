@@ -2,7 +2,9 @@ It could happen that during a recreate you may see a container named "container-
 
 Having a "container-xxxxxxxxxxxx" is not an issue by itself but it means the recreate has failed and this container is kept for a possible rollback.
 
-Let's see how the recreate works. When you initiate a recreate we have the following workflow being started :
+Let's see how the recreate works. 
+
+When you initiate a recreate we have the following workflow being started :
 
 <img width="1021" height="297" alt="image" src="https://github.com/user-attachments/assets/c6ae356e-2838-41b1-8b0c-455f09c9d11c" />
 
