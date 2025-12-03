@@ -1,6 +1,6 @@
 It is possible to **upgrade your agent from netbox** with the following setup. 
 
-Use _systemd_ with a similar configuration : 
+Use _systemd_ (ex: _/etc/systemd/system/netbox-docker-agent.service_) with a similar configuration : 
 
 ```
         [Unit]
