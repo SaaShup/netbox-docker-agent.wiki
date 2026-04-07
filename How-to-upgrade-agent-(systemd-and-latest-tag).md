@@ -21,6 +21,13 @@ Use _systemd_ (ex: _/etc/systemd/system/netbox-docker-agent.service_) with a sim
         WantedBy=multi-user.target
 ```
 
+Reload systemd and enable the service:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable netbox-docker-agent
+sudo systemctl start netbox-docker-agent
+```
+
 If you run the _netbox-docker-agent_ with this configuration you can then connect to your _netbox_ to upgrade.
 
 Go on the host you want to upgrade and check version and status : 
