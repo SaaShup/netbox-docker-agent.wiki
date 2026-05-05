@@ -68,7 +68,7 @@ image_name="saashup/netbox-docker-agent"
 arch_name="amd64"
 container_name="netbox-docker-agent"
  
-mapfile -t latest_release < <(curl -s "[https://registry.hub.docker.com/v2/repositories/${image_name}/tags/?page_size=100"](https://registry.hub.docker.com/v2/repositories/$%7Bimage_name%7D/tags/?page_size=100%22) | jq --arg arch "$arch_name" -r '.results[] | select((.images[]?.architecture==$arch) and (.name|test("v.*")) ) | .name ' )
+mapfile -t latest_release < <(curl -s "https://registry.hub.docker.com/v2/repositories/${image_name}/tags/?page_size=100" | jq --arg arch "$arch_name" -r '.results[] | select((.images[]?.architecture==$arch) and (.name|test("v.*")) ) | .name ' )
  
  
 [[ ${#latest_release[@]} -eq 0 ]] && _quit 1 "No releases found for image '$image_name' with architecture '$arch_name'."
