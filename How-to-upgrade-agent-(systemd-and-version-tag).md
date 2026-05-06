@@ -9,7 +9,7 @@ Use _systemd_ (ex: _/etc/systemd/system/netbox-docker-agent.service_) with a sim
         Requires=docker.service
         [Service]
         TimeoutStartSec=0
-        ExecStart=/usr/bin/docker run -p 1880:1880 -e ENABLE_EDITOR=1 -v /var/run/docker.sock:/var/run/docker.sock:rw -v netbox-docker-agent:/data --name netbox-docker-agent saashup/netbox-docker-agent
+        ExecStart=/home/debian/upgrade-agent.sh
         ExecStop=/usr/bin/docker stop netbox-docker-agent
         Restart=always
         RestartSec=5s
