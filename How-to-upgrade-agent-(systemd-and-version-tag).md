@@ -3,18 +3,20 @@ It is possible to **upgrade your agent from netbox** with the following setup.
 Use _systemd_ (ex: _/etc/systemd/system/netbox-docker-agent.service_) with a similar configuration : 
 
 ```
-        [Unit]
-        Description=Netbox Docker Agent
-        After=docker.service
-        Requires=docker.service
-        [Service]
-        TimeoutStartSec=0
-        ExecStart=/home/debian/upgrade-agent.sh
-        ExecStop=/usr/bin/docker stop netbox-docker-agent
-        Restart=always
-        RestartSec=5s
-        [Install]
-        WantedBy=multi-user.target
+[Unit]
+Description=Netbox Docker Agent
+After=docker.service
+Requires=docker.service
+
+[Service]
+TimeoutStartSec=0
+ExecStart=/home/debian/upgrade-agent.sh
+ExecStop=/usr/bin/docker stop netbox-docker-agent
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 upgrade-agent.sh script :
