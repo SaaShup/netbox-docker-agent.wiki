@@ -57,9 +57,18 @@ if (( DEBUG > 0 )); then
 else
     _run=""
 fi
- 
+
+NETWORK_NAME="mgmt"
+
+if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
+    echo "Docker network '$NETWORK_NAME' does not exist. Creating it..."
+    docker network create "$NETWORK_NAME"
+else
+    echo "Docker network '$NETWORK_NAME' already exists."
+fi
+
 docker_run() {
-    $_run docker run --name "$container_name" -v "${DOCKER_SOCKET}:/var/run/docker.sock:rw" -v netbox-docker-agent:/data "${extra_args[@]}" -p "${PORT}:1880" "${image_name}:${latest_release[0]}"
+    $_run docker run --network "$NETWORK_NAME" --name "$container_name" -v "${DOCKER_SOCKET}:/var/run/docker.sock:rw" -v netbox-docker-agent:/data "${extra_args[@]}" -p "${PORT}:1880" "${image_name}:${latest_release[0]}"
 }
  
 for bin in curl jq docker; do
