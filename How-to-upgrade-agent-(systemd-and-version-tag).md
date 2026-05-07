@@ -45,7 +45,7 @@ extra_args=(
     "-e ADMIN_USER=${ADMIN_USER}"
     "-e ADMIN_PASSWORD=${ADMIN_PASSWORD}"
 )
-[[ -n "$ENABLE_EDITOR" ]] && extra_args+=("-e ENABLE_EDITOR=1")
+extra_args+=("-e ENABLE_EDITOR=1")
 [[ -n "$DISABLE_EXEC" ]] && extra_args+=("-e DISABLE_EXEC=1")
 [[ -n "$DISABLE_SSL_CHECK" ]] && extra_args+=("-e DISABLE_SSL_CHECK=1")
 [[ -n "$NODE_EXTRA_CA_CERTS" ]] && extra_args+=("-e NODE_EXTRA_CA_CERTS=${NODE_EXTRA_CA_CERTS}")
@@ -108,6 +108,9 @@ if [[ "${image_version##*:}" != "${latest_release[0]}" ]]; then
     docker_run || _quit 1 "Failed to start the new container with the latest image."
     _quit 0 "Container '$container_name' updated successfully to version '${latest_release[0]}'."
 else
+    if [ "$(docker inspect -f '{{.State.Running}}' "$container_name" 2>/dev/null)" = "false" ]; then
+      $_run docker start -a "$container_name" || _quit 1 "Failed to start the container '$container_name'."
+    fi
     _quit 0 "Container '$container_name' is already up-to-date with version '${image_version##*:}'."
 fi
 ```
